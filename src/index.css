@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-sans: "Public Sans", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* QuickBill Burgundy / Wine Signature Palette */
+  --color-wine-50: #FBF3F5;
+  --color-wine-100: #F7E4E9;
+  --color-wine-200: #EFC6D1;
+  --color-wine-300: #E399AD;
+  --color-wine-400: #D16281;
+  --color-wine-500: #B4375B;
+  --color-wine-600: #962244;
+  --color-wine-700: #7A1C35;
+  --color-wine-800: #63152A;
+  --color-wine-900: #4B0F20;
+  --color-wine-950: #2A0812;
+
+  /* Commercial Architectural Charcoal & Stone Scale */
+  --color-charcoal-950: #0C0B0E;
+  --color-charcoal-900: #141216;
+  --color-charcoal-850: #1A181D;
+  --color-charcoal-800: #211E25;
+  --color-charcoal-700: #2E2A33;
+  --color-stone-50: #F5F4F2;
+  --color-stone-100: #ECEAE6;
+  --color-stone-200: #E2DFDA;
+  --color-stone-300: #D4D0C9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-wine-500);
+    outline-offset: 2px;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+}
+
+/* QuickBill Commercial Typography & Surface Tokens */
+.qb-page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.08rem + 0.72vw, 1.55rem);
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.qb-section-title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.qb-kpi-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.625rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.qb-surface {
+  background-color: #ffffff;
+  border: 1px solid #e6e3de;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgba(20, 18, 22, 0.04);
+}
+
+.dark .qb-surface {
+  background-color: #161519;
+  border-color: #26232b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.qb-input {
+  background-color: #ffffff;
+  border: 1px solid #d8d4ce;
+  border-radius: 0.5rem;
+  color: #18161a;
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qb-input:hover:not(:disabled) {
+  border-color: #bfb9b1;
+}
+
+.qb-input:focus {
+  border-color: #7a1c35;
+  box-shadow: 0 0 0 3px rgba(122, 28, 53, 0.12);
+  outline: none;
+}
+
+.dark .qb-input {
+  background-color: #111014;
+  border-color: #2f2b36;
+  color: #f4f2f0;
+}
+
+.dark .qb-input:hover:not(:disabled) {
+  border-color: #423c4b;
+}
+
+.dark .qb-input:focus {
+  border-color: #d16281;
+  box-shadow: 0 0 0 3px rgba(209, 98, 129, 0.16);
+  outline: none;
+}
+
+/* Subtle Compositor-Only Micro-Interactions */
+@keyframes qb-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes qb-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes qb-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.qb-animate-modal {
+  animation: qb-modal-in 170ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.qb-animate-dropdown {
+  animation: qb-dropdown-in 140ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.qb-animate-toast {
+  animation: qb-toast-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-animate-modal,
+  .qb-animate-dropdown,
+  .qb-animate-toast {
+    animation: none;
+  }
+}
+
+/* Subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(24, 22, 26, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 28, 53, 0.42);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(209, 98, 129, 0.45);
+}
+
+/* Thermal receipt print isolation */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #quickbill-thermal-receipt,
+  #quickbill-thermal-receipt * {
+    visibility: visible;
+  }
+  #quickbill-thermal-receipt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    padding: 8px;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "QuickBill",
+  "description": "Commercial multi-portal business management and POS platform tailored for Bars, Pubs, and Liquor Shops.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
